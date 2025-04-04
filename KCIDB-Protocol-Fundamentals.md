@@ -1,6 +1,3 @@
-KCIDB Protocol Fundamentals
-===========================
-
 This defines motivation, principles, and particulars of KCIDB I/O protocol and
 data format. The protocol is intended for exchanging Linux kernel test results
 between CI systems and databases, and for event notifications.
@@ -26,8 +23,8 @@ Principles
    are responsible for their uniqueness.
 1. Each origin gets their own namespace for object IDs, using `<origin>:`
    prefix.
-1. All results can be submitted in one go, one object per submission, and
-   everything in between.
+1. Result objects can be submitted in groups of any size, from one at a time to
+   all at once.
 1. Every object, including embedded ones, has a `misc` field accepting
    an object with arbitrary contents. This field is intended as an "escape
    hatch" for CI systems to provide data which wouldn't fit into
